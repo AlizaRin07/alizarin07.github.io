@@ -1,0 +1,109 @@
+/* Layout: works shown as cassette J-cards on a shelf. Side A = class projects, Side B = other things I made. */
+:root{
+  --bg:#e8edf4;        /* cool paper blue */
+  --card:#fbfcfe;
+  --ink:#1c2340;       /* tape navy */
+  --muted:#5a6384;
+  --line:#c5cde0;
+  --pink:#e0457b;      /* label pink */
+  --pink-soft:#f9dbe6;
+  --yellow:#f4d35e;    /* spine yellow */
+  --todo:#b35c00;
+  --todo-soft:#fdeccf;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12162a; --card:#1b2140; --ink:#e6e9f5; --muted:#a2a9c7; --line:#2f3760;
+  --pink:#ff7aa8; --pink-soft:#3d2034; --yellow:#e8c64a; --todo:#ffb85c; --todo-soft:#3a2a12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12162a; --card:#1b2140; --ink:#e6e9f5; --muted:#a2a9c7; --line:#2f3760;
+  --pink:#ff7aa8; --pink-soft:#3d2034; --yellow:#e8c64a; --todo:#ffb85c; --todo-soft:#3a2a12; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+a{color:var(--pink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+
+.wrap{max-width:1040px;margin:0 auto;padding-block:32px 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:64px}
+
+/* top bar */
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.logo{font-family:var(--f-display);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-family:var(--f-mono);font-size:.9rem}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a:hover{color:var(--pink)}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(2.4rem,8vw,5.2rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 .pink{color:var(--pink)}
+.hero .sub{font-size:1.2rem;max-width:36em;color:var(--muted)}
+
+.label{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:32px;align-items:start}
+.about .text{display:flex;flex-direction:column;gap:14px;max-width:62ch}
+@media (max-width:640px){.about{grid-template-columns:1fr}}
+
+/* section head */
+.side-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.side-head h2{font-size:clamp(1.5rem,4vw,2.2rem)}
+.side-head .label{margin-left:auto}
+.side{display:flex;flex-direction:column;gap:24px}
+
+/* J-card */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.jcard{display:grid;grid-template-columns:44px minmax(0,1fr);background:var(--card);border:2px solid var(--ink);
+  border-radius:4px;color:var(--ink);text-decoration:none;transition:transform .15s ease}
+.jcard:hover{transform:translateY(-4px)}
+.jcard .spine{background:var(--yellow);border-right:2px solid var(--ink);writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:var(--f-mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:12px 0;
+  display:flex;align-items:center;justify-content:flex-end;color:#1c2340}
+.jcard .body{display:flex;flex-direction:column;gap:10px;padding:14px;min-width:0}
+.jcard h3{font-size:1.15rem}
+.jcard p{font-size:.95rem;color:var(--muted)}
+.jcard .tags{font-family:var(--f-mono);font-size:.75rem;color:var(--pink)}
+
+/* image slot */
+.shot{aspect-ratio:4/3;width:100%;max-width:100%;border:2px dashed var(--line);border-radius:4px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
+  font-family:var(--f-mono);font-size:.8rem;color:var(--muted);
+  background:repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,var(--line) 35%,transparent) 10px 20px)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.square{aspect-ratio:1/1}
+
+/* TODO marker: delete these once filled in */
+.todo{background:var(--todo-soft);color:var(--todo);font-family:var(--f-mono);font-size:.85em;padding:1px 6px;border-radius:3px}
+
+/* project page */
+.back{font-family:var(--f-mono);font-size:.9rem}
+.proj-head{display:flex;flex-direction:column;gap:14px}
+.proj-head h1{font-size:clamp(2rem,6vw,3.6rem)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-mono);font-size:.78rem;padding:3px 10px;border:1.5px solid var(--ink);border-radius:99px}
+.stage{width:100%;max-width:100%;aspect-ratio:4/3;border:2px solid var(--ink);border-radius:4px;background:var(--card);overflow:hidden}
+.stage iframe{width:100%;height:100%;border:0;display:block}
+.stage .shot{border:0;height:100%}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:var(--f-mono);font-size:.9rem;padding:10px 16px;border:2px solid var(--ink);border-radius:4px;
+  color:var(--ink);text-decoration:none;background:var(--card)}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.prose{display:flex;flex-direction:column;gap:16px;max-width:65ch}
+.prose h2{font-size:1.3rem;margin-top:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.gallery figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.gallery figcaption{font-size:.9rem;color:var(--muted)}
+
+footer{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;
+  font-family:var(--f-mono);font-size:.82rem;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.jcard:hover,.btn:hover{transform:none}}
