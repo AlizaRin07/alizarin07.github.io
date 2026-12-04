@@ -78,6 +78,7 @@ p{margin:0}
   font-family:var(--f-mono);font-size:.8rem;color:var(--muted);
   background:repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,var(--line) 35%,transparent) 10px 20px)}
 .shot img{width:100%;height:100%;object-fit:cover}
+.shot:has(img){border:2px solid var(--ink);padding:0;background:none}
 .shot.square{aspect-ratio:1/1}
 
 /* TODO marker: delete these once filled in */
