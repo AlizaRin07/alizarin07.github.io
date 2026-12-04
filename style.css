@@ -80,6 +80,7 @@ p{margin:0}
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot:has(img){border:2px solid var(--ink);padding:0;background:none}
 .shot.square{aspect-ratio:1/1}
+.shot.wide{aspect-ratio:2/1}
 
 /* TODO marker: delete these once filled in */
 .todo{background:var(--todo-soft);color:var(--todo);font-family:var(--f-mono);font-size:.85em;padding:1px 6px;border-radius:3px}
