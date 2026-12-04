@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rabbit Pen Box in 3D · Zixi Zhang</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="logo" href="../index.html">Zixi Zhang</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#side-a">Side A · Code</a>
+      <a href="../index.html#side-b">Side B · Made</a>
+      <a href="https://github.com/AlizaRin07">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="proj-head">
+    <span class="label">3D Project · DIG 5508</span>
+    <h1>Rabbit Pen Box in 3D</h1>
+    <div class="meta"><span class="chip">3D Project · DIG 5508</span><span class="chip">A-Frame · p5</span><span class="chip">December 2026</span></div>
+  </section>
+
+  <div class="stage">
+    <!-- After the 3D repo is on GitHub Pages, this iframe will show the live scene. -->
+    <iframe src="https://alizarin07.github.io/rabbit-pen-box-3d/" title="3D pen box you can turn and zoom"></iframe>
+  </div>
+
+  <div class="gallery"><figure><div class="shot square"><img src="../images/pen-box-front.jpg" alt="Front of the pen box"></div><figcaption>Front: the NewJeans logo</figcaption></figure><figure><div class="shot square"><img src="../images/pen-box-back.jpg" alt="Back of the pen box"></div><figcaption>Back: the arched sign</figcaption></figure></div>
+
+  <div class="links">
+    <a class="btn primary" href="https://alizarin07.github.io/rabbit-pen-box-3d/">Open in full screen / VR</a>
+        <a class="btn" href="https://github.com/AlizaRin07/rabbit-pen-box-3d">Code on GitHub</a>
+  </div>
+
+  <section class="prose">
+    <h2>What it is</h2>
+    <p>A pen box I designed for my NewJeans things and printed in white and red. It is 10 cm wide. In this 3D scene you can turn it with the arrow keys, move closer with the mouse wheel or W / S, and look around by dragging. On a VR headset you can walk around it.</p>
+    <h2>Why 3D, and not a picture or a video</h2>
+    <p>The box is a real object, made of four flat walls that lock together with finger joints. Every wall is different: a big NewJeans logo on the front, jumping rabbits on the sides, and an arched sign on the back. The walls have slots, so you can see inside.</p>
+    <p>A photo shows only one side. A video shows the sides I chose, in my order. In 3D, you choose. You can look at a corner up close and see how two walls meet, then turn it and look through the slots. To understand how it holds together, you need to move around it.</p>
+    <h2>How I made it</h2>
+    <p>I designed the box as a two-color 3D-print file (3MF). It was converted to one GLB file with the white and red parts, because A-Frame cannot read 3MF or STL. Then I loaded it into the class example "10_3DModels" (P5 A-Frame) with <code>AFrameP5.GLTF</code>, added a floor, and added keys to turn the box.</p>
+    <p><span class="todo">TODO: if AI helped design the box, say so here and in your AI disclosure</span></p>
+  </section>
+
+  <footer>
+    <a href="../index.html">← Back to all work</a>
+    <span>© 2026 Zixi Zhang</span>
+  </footer>
+</div>
+</body>
+</html>
